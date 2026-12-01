@@ -25,11 +25,11 @@ const Movie = ({ name, dateTime, thumbnailUrl, language, id }) => {
 
   return (
     <div className='p-4  '>
-      <div className='h-90 w-50  rounded-t-2xl '>
+      <div className='h-120 w-65  rounded-t-2xl '>
         <img src={imageSrc} className="m-3\  relative rounded-t-2xl rounded-2xl  h-4/5  bg-cover bg-center bg-no-repeat" />
-        <div className='  w-50 overflow-hidden text-ellipsis text-[16px] font-extrabold'>{name}</div>
-        <div className='  text-[15px]  font-light'>{language}</div>
-        <div className=' text-[14px]  font-light'>{dateTime}</div>
+        <div className='  w-50 overflow-hidden text-ellipsis text-[22px] font-extrabold'>{name}</div>
+        <div className='  text-[20px]  font-light'>{language}</div>
+        <div className=' text-[16px]  font-light'>{dateTime}</div>
 
       </div>
     </div>

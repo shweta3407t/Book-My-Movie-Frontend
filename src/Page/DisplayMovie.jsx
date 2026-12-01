@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Movie from '../component/Movie'
 import axios from 'axios';
+import AdMovie from '../component/AdMovie';
 
 const DisplayMovie = () => {
 
@@ -75,10 +76,10 @@ const DisplayMovie = () => {
     <div >
       {/* movie in row  */}
 
-      <div className=' flex flex-row  '>
+      <div className=' flex flex-row overflow-y-auto  '>
         {data.map((singleMovie) => (
 
-          <Movie name={singleMovie.name}
+          <AdMovie name={singleMovie.name}
             dateTime={singleMovie.movieDataTime}
             thumbnailUrl={singleMovie.posterThumbnailUrl}
             language={singleMovie.language}
@@ -90,9 +91,9 @@ const DisplayMovie = () => {
       </div>
 
       {/* movie col */}
-      <div className='flex flex-col pl-40 pr-40  mt-5 fixed '>
+      <div className='flex flex-col pl-50 pr-50  mt-5  align-bottom  '>
 
-        <div className='font-extrabold pl-4 text-[20px]'>Recommended Movies</div>
+        <div className='font-extrabold pl-4 text-[30px] '>Recommended Movies</div>
         <div className='flex flex-wrap  '> 
           {
             data.map((singleMovie) => (
