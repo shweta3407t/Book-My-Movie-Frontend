@@ -1,13 +1,14 @@
 import React from 'react'
 import SearchTab from './SearchTab'
+import { useNavigate } from 'react-router-dom'
 
 const Nevbar = () => {
 
-    // const navigate = useNavigate();
-
+    const navigate = useNavigate();
+   
 
     return (
-        <div className=' fixed  h-22 w-full  flex justify-between p-8 border-b-2  bg-amber-50
+        <div className=' fixed  h-22 w-full  flex justify-between p-8 border-b-2  
         
         place-items-center   shadow-md '>
             <div className='flex items-center  gap-10  '>
@@ -22,12 +23,13 @@ const Nevbar = () => {
 
             <button className=' bg-black h-11  w-72  text-amber-50 border-radi rounded-4xl  
         font-semibold   items-center '
-                onClick={() => {
+            // onClick={() => {
 
-                    navigate('/post')
+            //        navigate('/post')
 
-                }} >  Search
-            </button>
+            // }} 
+            > Login/Sign in
+           </button> 
 
 
 
