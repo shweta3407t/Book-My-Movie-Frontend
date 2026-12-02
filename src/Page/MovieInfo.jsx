@@ -9,7 +9,7 @@ const MovieInfo = () => {
 
 
     const movieData = location.state?.movie;
-    const thumbnail = movieData.thumbnailUrl;
+    const thumbnailUrl = movieData.thumbnailUrl;
 
     const [imageSrc, setImageSrc] = useState(null);
 
@@ -20,7 +20,7 @@ const MovieInfo = () => {
                 const url = `http://localhost:8080/api/movie/posterThumbnail`;
                 const response = await axios.get(url, {
                     params: {
-                        thumbnailUrl: thumbnail
+                        thumbnailUrl: thumbnailUrl
                     }, responseType: 'blob'
                 });
                 setImageSrc(URL.createObjectURL(response.data));
@@ -35,15 +35,23 @@ const MovieInfo = () => {
                 URL.revokeObjectURL(objectUrl);
             }
         };
-    }, [thumbnail]);
+    }, [thumbnailUrl]);
+
+    const navigateToBookTicket= () =>{
+        
+
+        const numberOfSeat= prompt("how may seats");
+
+         navigate('/bookTicket' , {state : { numberOfSeat : numberOfSeat , movieDateTime : movieData.dateTime}})
+    }
 
 
 
     return (
-        <div>
+        <div >
             {/* image */}
             <div className='bg-mauve-800  h-120 mt-10 flex flex-row  justify-center items-center ' >
-                <div className='h-100 w-65 bg-amber-800'>
+                <div className='h-100 w-65  '>
                     <img src={imageSrc} className=' h-full w-full rounded-3xl ' />
                 </div >
 
@@ -55,12 +63,14 @@ const MovieInfo = () => {
                     <div className='  rounded-[5px] text-whit '> date {movieData.dateTime}</div>
                     <div className=' leading-relaxed box-decoration-clone  rounded-[5px] min-inline-80 inline-block  bg-white/70
                       '> language {movieData.language}</div>
-                    <div className='bg-red-600 rounded-[11px]   pt-3    h-15 w-60 text-center '>Book ticket</div>
+                    <div className='bg-red-600 rounded-[11px]   pt-3    h-15 w-60 text-center '> 
+                        <button type='button' onClick={navigateToBookTicket}>Book ticket</button>
+                    </div>
 
                 </div>
 
-                <div className='  inset-0 bg-white/70 h-10 w-25 rounded-[5px] border-white 
-                border-2 text-black text-2xl align-top'>
+                <div className='  inset-0 bg-white/70  mt-2  h-10 w-25 rounded-[5px] border-white 
+                border-2 text-black text-2xl  items-start'>
                     <i className="ri-share-line"></i>
                      Share</div>
             </div>

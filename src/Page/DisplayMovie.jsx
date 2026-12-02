@@ -101,7 +101,7 @@ const DisplayMovie = () => {
         data.map((singleMovie) => (
 
           < Movie name={singleMovie.name}
-            dateTime={singleMovie.dateTime}
+            dateTime={singleMovie.movieDataTime}
             thumbnailUrl={singleMovie.posterThumbnailUrl}
             language={singleMovie.language}
             key={singleMovie.id}
