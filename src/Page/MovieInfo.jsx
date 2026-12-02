@@ -1,0 +1,71 @@
+import axios from 'axios';
+import React, { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+
+const MovieInfo = () => {
+
+    const location = useLocation();
+    const navigate = useNavigate();
+
+
+    const movieData = location.state?.movie;
+    const thumbnail = movieData.thumbnailUrl;
+
+    const [imageSrc, setImageSrc] = useState(null);
+
+    useEffect(() => {
+        let objectUrl = null;
+        const fetchImage = async () => {
+            try {
+                const url = `http://localhost:8080/api/movie/posterThumbnail`;
+                const response = await axios.get(url, {
+                    params: {
+                        thumbnailUrl: thumbnail
+                    }, responseType: 'blob'
+                });
+                setImageSrc(URL.createObjectURL(response.data));
+            } catch (e) {
+                console.error("error fetching data : " + e)
+            }
+        }
+        fetchImage();
+        // Cleanup to prevent memory leaks
+        return () => {
+            if (objectUrl) {
+                URL.revokeObjectURL(objectUrl);
+            }
+        };
+    }, [thumbnail]);
+
+
+
+    return (
+        <div>
+            {/* image */}
+            <div className='bg-mauve-800  h-120 mt-10 flex flex-row  justify-center items-center ' >
+                <div className='h-100 w-65 bg-amber-800'>
+                    <img src={imageSrc} className=' h-full w-full rounded-3xl ' />
+                </div >
+
+                {/* info */}
+                <div className='h-100 w-230  bg-inherit bg-clip-text text-white flex flex-col p-7 text-2xl justify-between'>
+
+                    <div className='  font-extrabold text-5xl  '>{movieData.name}</div>
+                    <div className='   h-20 w-120 border-2 border-white  rounded-2xl bg-black  p-4'>  rating </div>
+                    <div className='  rounded-[5px] text-whit '> date {movieData.dateTime}</div>
+                    <div className=' leading-relaxed box-decoration-clone  rounded-[5px] min-inline-80 inline-block  bg-white/70
+                      '> language {movieData.language}</div>
+                    <div className='bg-red-600 rounded-[11px]   pt-3    h-15 w-60 text-center '>Book ticket</div>
+
+                </div>
+
+                <div className='  inset-0 bg-white/70 h-10 w-25 rounded-[5px] border-white 
+                border-2 text-black text-2xl align-top'>
+                    <i className="ri-share-line"></i>
+                     Share</div>
+            </div>
+        </div>
+    )
+}
+
+export default MovieInfo

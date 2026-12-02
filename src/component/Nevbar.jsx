@@ -8,7 +8,7 @@ const Nevbar = () => {
    
 
     return (
-        <div className=' fixed  h-22 w-full  flex justify-between p-8 border-b-2  
+        <div className=' fixed bg-white h-22 w-full  flex justify-between p-8 border-b-2  
         
         place-items-center   shadow-md '>
             <div className='flex items-center  gap-10  '>
