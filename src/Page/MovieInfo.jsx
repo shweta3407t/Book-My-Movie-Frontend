@@ -10,6 +10,7 @@ const MovieInfo = () => {
 
     const movieData = location.state?.movie;
     const thumbnailUrl = movieData.thumbnailUrl;
+    const id = movieData.id;
 
     const [imageSrc, setImageSrc] = useState(null);
 
@@ -37,12 +38,14 @@ const MovieInfo = () => {
         };
     }, [thumbnailUrl]);
 
-    const navigateToBookTicket= () =>{
+    const navigateToDisplaySeats= () =>{
         
 
         const numberOfSeat= prompt("how may seats");
 
-         navigate('/bookTicket' , {state : { numberOfSeat : numberOfSeat , movieDateTime : movieData.dateTime}})
+        // console.log(movieData.movieDateTime)
+
+         navigate('/displaySeats' , {state : { numberOfSeat : numberOfSeat }})
     }
 
 
@@ -64,7 +67,7 @@ const MovieInfo = () => {
                     <div className=' leading-relaxed box-decoration-clone  rounded-[5px] min-inline-80 inline-block  bg-white/70
                       '> language {movieData.language}</div>
                     <div className='bg-red-600 rounded-[11px]   pt-3    h-15 w-60 text-center '> 
-                        <button type='button' onClick={navigateToBookTicket}>Book ticket</button>
+                        <button type='button' onClick={navigateToDisplaySeats}>Book ticket</button>
                     </div>
 
                 </div>
