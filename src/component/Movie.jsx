@@ -31,14 +31,7 @@ const Movie = ({ name, dateTime, thumbnailUrl, language, id }) => {
     };
   }, [thumbnailUrl]);
 
-
-  console.log(id)
-  console.log(name)
-  console.log(dateTime)
-  console.log(thumbnailUrl)
-  console.log(language)
-
-
+ 
   const navigateToMovieInfoPage = () => {
     const movieData = { id, name, dateTime,   thumbnailUrl , language };
     navigate('/movieInfo', { state: { movie: movieData } })

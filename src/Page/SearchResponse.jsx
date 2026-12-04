@@ -91,20 +91,17 @@ const SearchResponse = () => {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
 
   return (
-    <div >
+    <div className=' flex justify-center ' >
       {/* images */}
-      <div className='flex flex-wrap  pl-50 pr-50'>{
+      <div className='flex flex-wrap  w-300 '>{
         data.map((singleMovie) => (
-
           < Movie name={singleMovie.name}
             dateTime={singleMovie.dateTime}
             thumbnailUrl={singleMovie.posterThumbnailUrl}
             language={singleMovie.language}
             key={singleMovie.id}
-
           />
         ))}
-
       </div>
 
 

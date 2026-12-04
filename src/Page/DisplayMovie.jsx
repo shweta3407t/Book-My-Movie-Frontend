@@ -93,13 +93,13 @@ const DisplayMovie = () => {
       </div>
 
       {/* movie col */}
-      <div className='flex flex-col pl-[30px] pr-[30px]  mt-5  align-bottom  '>
+      <div className='flex flex-col pl-[30px] pr-[30px] overflow-x-auto  mt-5  align-bottom  '>
 
         <div className='font-extrabold pl-4 text-[30px] '>Recommended Movies</div>
-        <div className='flex flex-wrap  '>
+       <div  className= ' flex justify-center '>
+          <div className=' flex  flex-wrap  w-300' >
           {
         data.map((singleMovie) => (
-
           < Movie name={singleMovie.name}
             dateTime={singleMovie.movieDataTime}
             thumbnailUrl={singleMovie.posterThumbnailUrl}
@@ -110,6 +110,7 @@ const DisplayMovie = () => {
         ))}
 
         </div>
+       </div>
       </div>
 
 
