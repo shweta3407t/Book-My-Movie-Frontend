@@ -2,65 +2,42 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom';
 
-const Seat = ({ seatNumber, id, seatStatus, seatType, price, numberOfSeat }) => {
-const [selected , setSelected] = useState(false);
-  const handleClick = () => {
-    // if (seatStatus === 'BOOKED') return;
-    if(seatStatus === 'AVAILABLE'){
-      setSelected(true)
-    }
+const Seat = ({ seatNumber, id, seatStatus,isSelected ,  seatType, price, numberOfSeat  , onToggle}) => {
+  
+   const isAvailable = seatStatus === 'AVAILABLE';
+   const [enablePay , setEnable] = useState (false);
+
+   const handleClick = () => {
+    if (!isAvailable) return; // Prevent clicking booked/blocked seats
+    onToggle(id);
 
   };
 
-  console.log("status :" + seatStatus )
 
-  // useEffect(() => {
-
-  //   const handlePay = async () => {
-  //     try {
-  //       const url = `http://localhost:8080/api/movie/seat/booking`;
-  //       const response = await axios.get(url, {
-  //         params: {
-  //           id: id
-  //         }
-
-  //       });
-
-  //       setData(response.data);
-
-
-  //     } catch (e) {
-  //       console.error("shweta erron yaha hai : " + e)
-  //     }
-  //   }
-
-  //   handlePay();
-  // }, [id]);
-
+   const getStatusStyle = () => {
+    if (seatStatus === 'BOOKED') return 'bg-gray-500 border-gray-500 cursor-not-allowed';
+    if (seatStatus === 'BLOCKED') return 'bg-red-500 border-red-500 cursor-not-allowed';
+    if (isSelected) return 'bg-green-500 text-white border-green-500 cursor-pointer';
+    return 'border-green-500 cursor-pointer hover:bg-green-100';
+  };
+ 
+ 
 
   return (
-    <div  >
-
-      <div>
-        <div  onClick={handleClick}
+    <div>
+       <div onClick={handleClick}  
         
-
-          className={`h-8 w-8 bottom-1.5 m-1 items-center text-center font-bold 
-          transition-colors duration-300 select-none
-         border-green-500  border-2 rounded-[4px]  
-
-
-
-         ${ selected ? 'pointer-events-none bg-green-500 ' : 'cursor-pointer  bg-none '}`} >
-
+          className={`h-8 w-8 bottom-1.5 m-1 items-center text-center font-bold transition-colors duration-300 select-none
+         border-green-500  border-2 rounded-sm  
+         ${getStatusStyle()}
+         `} >
           {seatNumber}
-        </div>
+       
+     </div>
 
-        
-      </div>
-
-
+    
     </div>
+     
   )
 }
 
