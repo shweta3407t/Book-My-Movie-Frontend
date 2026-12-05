@@ -1,55 +1,65 @@
-import React, { useState } from 'react'
+import axios from 'axios';
+import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom';
 
 const Seat = ({ seatNumber, id, seatStatus, seatType, price, numberOfSeat }) => {
+const [selected , setSelected] = useState(false);
+  const handleClick = () => {
+    // if (seatStatus === 'BOOKED') return;
+    if(seatStatus === 'AVAILABLE'){
+      setSelected(true)
+    }
 
-   
+  };
+
+  console.log("status :" + seatStatus )
+
+  // useEffect(() => {
+
+  //   const handlePay = async () => {
+  //     try {
+  //       const url = `http://localhost:8080/api/movie/seat/booking`;
+  //       const response = await axios.get(url, {
+  //         params: {
+  //           id: id
+  //         }
+
+  //       });
+
+  //       setData(response.data);
 
 
- 
-   const [clickCount , setClickCount] = useState(0);
-        const [isDisabled , setIsDisable ]  = useState( false);
-        
+  //     } catch (e) {
+  //       console.error("shweta erron yaha hai : " + e)
+  //     }
+  //   }
 
-  //  const colorClasses = [
-  //   'bg-blue-500 hover:bg-blue-600 text-white',   // 0 clicks (initial)
-  //   'bg-green-500 hover:bg-green-600 text-white', // 1st click
-  //   'bg-purple-500 text-white opacity-75',        // 2nd click (disabled)
-  // ];
-
-
-
-        const handleClick = ( e) => {
-          e.stopPropagation()
-
-          setIsDisable(true)
-
-          if( clickCount == 1) return ;
-          setClickCount((prev) => prev+1);
-          console.log("clicked" + clickCount)
-        }
-
+  //   handlePay();
+  // }, [id]);
 
 
   return (
-    <div className=''>
+    <div  >
 
       <div>
-        <div 
-         onClick={handleClick} 
+        <div  onClick={handleClick}
+        
 
-        className={ `h-8 w-8 bottom-1.5 m-1 items-center text-center font-bold 
+          className={`h-8 w-8 bottom-1.5 m-1 items-center text-center font-bold 
           transition-colors duration-300 select-none
          border-green-500  border-2 rounded-[4px]  
-        
-        ${isDisabled ? 'pointer-events-none bg-green-500   ' : 'cursor-pointer'}` } >
-           
 
-            
-      
+
+
+         ${ selected ? 'pointer-events-none bg-green-500 ' : 'cursor-pointer  bg-none '}`} >
+
           {seatNumber}
         </div>
+
+        
       </div>
+
+
     </div>
   )
 }
