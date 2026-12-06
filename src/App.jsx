@@ -5,6 +5,7 @@ import { Route, Routes } from 'react-router-dom'
 import SearchResponse from './Page/SearchResponse'
 import MovieInfo from './Page/MovieInfo'
 import  DisplaySeats from './Page/DisplaySeats'
+import Payment from './Page/Payment'
 
 const App = () => {
 
@@ -19,6 +20,7 @@ const App = () => {
           <Route path='/searchResponsePage' element={<SearchResponse />}/>
           <Route path='/movieInfo' element={<MovieInfo />}/>
           <Route path='/displaySeats' element={<DisplaySeats />}/>
+          <Route path='/payment' element={<Payment />}/>
          </Routes>
 
       </main>
