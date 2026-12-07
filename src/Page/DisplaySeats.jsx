@@ -26,26 +26,37 @@ const DisplaySeats = () => {
     }, [])  
 
     const [selectedSeats, setSelectedSeats] = useState([]);
+    const [allSeatPrice , setAllSeatPrice] = useState(0);
  
-    const handleToggleSeat = (seatId) => { 
+    const handleToggleSeat = (seatId , price ) => { 
+
+        setAllSeatPrice((prev) => prev + price)
+
+
         setSelectedSeats((prev) => {
             if (prev.includes(seatId)) { //remove is selected already 
                 setEnablePay(false);
+                setAllSeatPrice((prev) => prev - price)
                 return prev.filter((id) => id !== seatId);
             }
             if (prev.length >= numberOfSeat) {//delete old id if added new 
                 setEnablePay(true);
+                setAllSeatPrice((prev) => prev + price)
                 return [...prev.slice(1), seatId]
             }
 
             if (prev.length == numberOfSeat - 1) {
                 setEnablePay(true)
+
             }
             else if (prev.length < numberOfSeat - 1) {
                 setEnablePay(false);
             }
             return [...prev, seatId];
         }); 
+
+
+         
     };
 
     const navigateToPayment = (id) =>{ 
@@ -74,7 +85,7 @@ const DisplaySeats = () => {
                                     numberOfSeat={numberOfSeat}
                                     isSelected={selectedSeats.includes(seat.id)} // Derived from parent state
                                     onToggle={handleToggleSeat}
-                                    PaymentSeatId={navigateToPayment}
+                                   
 
                                 />
                             ))}
@@ -134,10 +145,12 @@ const DisplaySeats = () => {
                         <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
               text-center pt-1 font-bold  
               
-              ${enablePay ? '' : 'hidden'}`} 
-              onClick={() =>{navigateToPayment()}}
-
-                        >Pay </div>
+              ${enablePay ? '' : ''}`} 
+             
+  onClick={() =>{navigateToPayment()}}
+                        >
+                            <i className="ri-check-fill"></i>
+                            Pay {allSeatPrice}</div>
                     </div>
                 </div>
 

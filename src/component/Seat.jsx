@@ -2,19 +2,17 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom';
 
-const Seat = ({ seatNumber, id, seatStatus,isSelected , PaymentSeatId ,  seatType, price, numberOfSeat  , onToggle}) => {
+const Seat = ({ seatNumber, id, seatStatus,isSelected ,  seatType, price, numberOfSeat  , onToggle}) => {
   
    const isAvailable = seatStatus === 'AVAILABLE' ;
-   
+
+   console.log("pricedddddddddddddddddd : "+ price + "seat :" + seatNumber)
 
    const handleClick = () => {
     if (!isAvailable) return; // Prevent clicking booked/blocked seats
-    onToggle(id);
-    PaymentSeatId(id);
+    onToggle(id , price);
+   
   };
-
- 
-
 
    const getStatusStyle = () => {
     if (seatStatus === 'BOOKED') return 'bg-gray-500 border-gray-500 cursor-not-allowed';
@@ -36,11 +34,6 @@ const Seat = ({ seatNumber, id, seatStatus,isSelected , PaymentSeatId ,  seatTyp
           {seatNumber}
        
      </div>
-
-
-     
-
-    
     </div>
      
   )
