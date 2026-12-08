@@ -6,7 +6,7 @@ const Seat = ({ seatNumber, id, seatStatus,isSelected ,  seatType, price, number
   
    const isAvailable = seatStatus === 'AVAILABLE' ;
 
-   console.log("pricedddddddddddddddddd : "+ price + "seat :" + seatNumber)
+ 
 
    const handleClick = () => {
     if (!isAvailable) return; // Prevent clicking booked/blocked seats
