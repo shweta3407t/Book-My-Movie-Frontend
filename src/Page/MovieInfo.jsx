@@ -44,8 +44,7 @@ const MovieInfo = () => {
         
         const numberOfSeat= prompt("how may seats");
 
-        console.log("click on display setaaaaaaaaaaaaaaaaa")
-
+ 
          navigate('/displaySeats' , {state : { numberOfSeat : numberOfSeat }})
     }
 

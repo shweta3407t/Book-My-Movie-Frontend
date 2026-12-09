@@ -2,11 +2,15 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom';
 
-const Seat = ({ seatNumber, id, seatStatus,isSelected ,  seatType, price, numberOfSeat  , onToggle}) => {
+const Seat = ({   id, seatNumber , seatType ,price , seatStatus , isSelected , onToggle }) => {
   
+
+
+  
+
    const isAvailable = seatStatus === 'AVAILABLE' ;
 
- 
+   console.log("Seat iiiiiiiiiiiiiiid : "+ id )
 
    const handleClick = () => {
     if (!isAvailable) return; // Prevent clicking booked/blocked seats

@@ -28,34 +28,47 @@ const DisplaySeats = () => {
     const [selectedSeats, setSelectedSeats] = useState([]);
     const allSeatPrice = selectedSeats.reduce((total, seat) => total + seat.price, 0);
     
-    const handleToggleSeat = (seatId, price) => {
+    const handleToggleSeat = (id, price) => {
 
         setSelectedSeats((prev) => {
 
-            const isAlreadySelected = prev.some((seat) => {
-                seat.id === seatId;
-            })
-
-
+            const isAlreadySelected = prev.some((seat) => seat.id === id )
 
             if (isAlreadySelected) { //remove is selected already 
-                setEnablePay(false);
-                return prev.filter((id) => id !== seatId);
+                
+              return prev.filter((seat) => seat.id !== id);
             }
-            if (prev.length >= numberOfSeat) {//delete old id if added new 
-                setEnablePay(true);
-                return [...prev.slice(1), { id: seatId, price }];
+            if (prev.length >= numberOfSeat ) {
+                
+                return [...prev.slice(1), { id: id, price }];
             }
+
+
+
+            if(selectedSeats.length == numberOfSeat-1){
+                setEnablePay(true)
+            }
+
+            if(selectedSeats.length <  numberOfSeat -1){
+                setEnablePay(false)
+            }
+
+           
+
+             return [...prev, { id: id, price }];
         }
-        )
+        );
  
     };
 
-    const navigateToPayment = (id) => {
+    const navigateToPayment = () => {
+         if (!enablePay) return; 
         navigate('/payment', { 
-            state: { 
-                id: id } })
-
+             state: {
+                selectedSeats: selectedSeats,
+                totalPrice: allSeatPrice
+            }
+        });
     }
 
 
@@ -76,8 +89,7 @@ const DisplaySeats = () => {
                                 seatType={seat.seatType}
                                 price={seat.price}
                                 seatStatus={seat.seatStatus}
-                                numberOfSeat={numberOfSeat}
-                                isSelected={selectedSeats.includes(seat.id)} // Derived from parent state
+                                isSelected={selectedSeats.some((s) => s.id === seat.id)} // Derived from parent state
                                 onToggle={handleToggleSeat}
 
 
@@ -139,7 +151,7 @@ const DisplaySeats = () => {
                     <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
               text-center pt-1 font-bold  
               
-              ${enablePay ? '' : ''}`}
+              ${enablePay ? '' : 'hidden'}`}
 
                         onClick={() => { navigateToPayment() }}
                     >
