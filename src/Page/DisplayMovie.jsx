@@ -6,8 +6,7 @@ import { useNavigate } from 'react-router-dom';
 
 const DisplayMovie = () => {
 
-  const navigate = useNavigate();
-
+ 
   const size = 20;
 
   // 1. Initialize as numbers (0), not arrays ([0])
@@ -85,6 +84,7 @@ const DisplayMovie = () => {
             dateTime={singleMovie.movieDataTime}
             thumbnailUrl={singleMovie.posterThumbnailUrl}
             language={singleMovie.language}
+            id= {singleMovie.id}
             key={singleMovie.id}
 
             
@@ -104,6 +104,8 @@ const DisplayMovie = () => {
             dateTime={singleMovie.movieDataTime}
             thumbnailUrl={singleMovie.posterThumbnailUrl}
             language={singleMovie.language}
+                        id= {singleMovie.id}
+
             key={singleMovie.id}
 
           />

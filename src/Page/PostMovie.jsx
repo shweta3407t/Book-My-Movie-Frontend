@@ -1,8 +1,9 @@
 import axios from 'axios';
 import React, { useState } from 'react'
-  import DisplaySeats from './DisplaySeats';
+import DisplaySeats from './DisplaySeats';
+import { useNavigate } from 'react-router-dom';
 
-const  PostMovie = () => {
+const PostMovie = () => {
 
     //form data
     const [movieName, setMovieName] = useState('');
@@ -10,6 +11,12 @@ const  PostMovie = () => {
     const [time, setTime] = useState('');
     const [selectedFile, setSelectedFile] = useState(null);
 
+    const [ addMovieResponse, setAddMovieResponse] = useState(null);
+
+    console.log("movieName :" + movieName)
+    console.log("language :" +  language)
+    console.log("time :" + time)
+   
 
     const isFormValid =
         movieName?.trim() !== '' &&
@@ -22,6 +29,8 @@ const  PostMovie = () => {
             setSelectedFile(e.target.files[0]);
         }
     }
+
+ 
 
 
     //upload function
@@ -39,19 +48,15 @@ const  PostMovie = () => {
         formData.append('language', language);
         formData.append('time', time);
         formData.append('poster', selectedFile)
-
-        const [movieId, setMovieId] = new useState();
-
+ 
+ 
         try {
-            setIsLoading(true)
+           
             const url = `http://localhost:8080/api/movie/add`;
 
-            const response = await axios.put(url);
-
-            setMovieId(response.data);
-
-        DisplaySeats(movieId);
-
+            const response = await axios.post(url , formData); 
+            setAddMovieResponse(response.data); 
+            console.log(":post movie response :" + addMovieResponse)
         } catch (e) {
             console.error("Error fetching data:", e);
         }
@@ -62,7 +67,7 @@ const  PostMovie = () => {
 
     return (
         <div className='  flex justify-center  flex-col items-center  mt-5'>
-            <div className='text-center'> <h1 className='text-4xl  bg-amber-950 text-mauve-100 rounded-3xl h-12 w-2xl '>Image Details</h1> </div>
+            <div className='text-center'> <h1 className='text-4xl  bg-amber-950 text-mauve-100 rounded-3xl h-12 w-2xl '>Movie Details</h1> </div>
             <div className=' flex  justify-baseline p-7   flex-col w-5/6  bg-mauve-300  border-pink-50 
              border-4  h-100 rounded-3xl  max-w-11/12 mt-12 '>
 
@@ -102,7 +107,7 @@ const  PostMovie = () => {
                     <div className='  text-black   rounded-1.5xl'>
                         <label >Time : </label>
                         <input className=' border-solid border-mist-500 border-2'
-                            type='text'
+                            type='datetime-local'
                             placeholder='Enter movie time '
                             value={time}
                             onChange={(e) => {

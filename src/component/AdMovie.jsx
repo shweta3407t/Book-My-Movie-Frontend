@@ -4,9 +4,6 @@ import { useNavigate } from 'react-router-dom';
 
 const AdMovie = ({ name, dateTime, thumbnailUrl, language, id }) => {
 
-
-
-
   const [imageSrc, setImageSrc] = useState(null);
   const navigate = useNavigate();
 

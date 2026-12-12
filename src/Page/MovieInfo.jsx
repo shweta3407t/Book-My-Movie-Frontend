@@ -10,7 +10,7 @@ const MovieInfo = () => {
 
     const movieData = location.state?.movie;
     const thumbnailUrl = movieData.thumbnailUrl;
-    
+    const id = movieData.id;
 
     const [imageSrc, setImageSrc] = useState(null);
 
@@ -40,12 +40,8 @@ const MovieInfo = () => {
 
     const navigateToDisplaySeats= (e) =>{
        e.stopPropagation()
-       
-        
         const numberOfSeat= prompt("how may seats");
-
- 
-         navigate('/displaySeats' , {state : { numberOfSeat : numberOfSeat }})
+         navigate('/displaySeats' , {state : { numberOfSeat : numberOfSeat  , id : id  }})
     }
 
 

@@ -3,14 +3,13 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
 import Seat from '../component/Seat';
 
-const DisplaySeats = ({movieId}) => {
+const DisplaySeats = () => {
 
     const location = useLocation();
     const navigate = useNavigate();
 
-    
-
- 
+    const id= location.state?.id ;  
+    console.log("id in display seat  :" + id );
     const numberOfSeat = location.state?.numberOfSeat;
     const [data, setData] = useState([]);
     const [enablePay, setEnablePay] = useState(false);
@@ -21,7 +20,7 @@ const DisplaySeats = ({movieId}) => {
                 const url = `http://localhost:8080/api/movie/seat/display`;
                 const response = await axios.get(url , {
                     params :{
-                        movieId : movieId
+                        movieId : id
                     }
                 });
                 setData(response.data);
@@ -30,7 +29,7 @@ const DisplaySeats = ({movieId}) => {
             }
         }
         getAllSeat()
-    }, [movieId])
+    }, [id])
 
     const [selectedSeats, setSelectedSeats] = useState([]);
     const allSeatPrice = selectedSeats.reduce((total, seat) => total + seat.price, 0);
@@ -86,8 +85,7 @@ const DisplaySeats = ({movieId}) => {
                                 seatNumber={seat.seatNumber}
                                 seatType={seat.seatType}
                                 price={seat.price}
-                                seatStatus={seat.seatStatus}
-                                movieId={seat.movieId}
+                                seatStatus={seat.seatStatus} 
                                 isSelected={selectedSeats.some((s) => s.id === seat.id)} // Derived from parent state
                                 onToggle={handleToggleSeat}
  
