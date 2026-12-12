@@ -4,58 +4,42 @@ import { useLocation } from 'react-router-dom';
 
 const Payment = () => {
     const location = useLocation();
-    const selectedSeats = location.state?.selectedSeats
+    const selectedSeats = location.state?.selectedSeats ||[]
     const [data, setData] = useState([])
-
-
-    const count = selectedSeats.length;
-
-    const [id, setId] = useState();
-
-
+    
 
     useEffect(() => {
-
-
         const handlePayment = async () => {
             if (selectedSeats.length === 0) return;
-
             try {
-                const url = `http://localhost:8080/api/movie/seat/booking`;
                 const responseArray = [];
 
+                for (let i = 0; i < selectedSeats.length; i++) { 
+                    const setId = selectedSeats[i].id;
 
-                for (let i = 0; i < selectedSeats.length; i++) {
-                    const seatId = selectedSeats[i].id;
-
-                    console.log("Booking seat id:", seatId);
-
-                    const response = await axios.put(url, {
+                    const url = `http://localhost:8080/api/movie/seat/booking`;
+                    const response = await axios.put(url,null,{
                         params: {
-                            id: seatId
+                            id: setId
                         }
                     });
-                    responseArray.push(response.data)
+                    console.log("i : " + i + " response : " + response.data)
+                     responseArray.push(response.data)
                 }
-
-            
                 setData(responseArray);
- 
+
             } catch (e) {
                 console.error("shweta error yaha hai : " + e)
             }
         }
 
-        console.log("booking payment  response  : " + data[1])
 
         handlePayment();
     }, [selectedSeats]);
 
     return (
         <div>sssss
-            {data.map((item , index) => (
-                <div key={index}>{JSON.stringify(item)}</div>
-            )) } 
+            
         </div>
     )
 }

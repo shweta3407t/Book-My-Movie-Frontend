@@ -6,6 +6,8 @@ import SearchResponse from './Page/SearchResponse'
 import MovieInfo from './Page/MovieInfo'
 import  DisplaySeats from './Page/DisplaySeats'
 import Payment from './Page/Payment'
+import PostMovie from './Page/PostMovie'
+ 
 
 const App = () => {
 
@@ -21,6 +23,8 @@ const App = () => {
           <Route path='/movieInfo' element={<MovieInfo />}/>
           <Route path='/displaySeats' element={<DisplaySeats />}/>
           <Route path='/payment' element={<Payment />}/>
+          <Route path='/postMovie' element={<PostMovie />}/>
+        
          </Routes>
 
       </main>

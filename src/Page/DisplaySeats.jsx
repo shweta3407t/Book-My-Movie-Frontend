@@ -3,47 +3,50 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
 import Seat from '../component/Seat';
 
-const DisplaySeats = () => {
+const DisplaySeats = ({movieId}) => {
 
     const location = useLocation();
     const navigate = useNavigate();
+
+    
+
+ 
     const numberOfSeat = location.state?.numberOfSeat;
     const [data, setData] = useState([]);
-
     const [enablePay, setEnablePay] = useState(false);
 
     useEffect(() => {
         const getAllSeat = async () => {
             try {
                 const url = `http://localhost:8080/api/movie/seat/display`;
-                const response = await axios.get(url);
+                const response = await axios.get(url , {
+                    params :{
+                        movieId : movieId
+                    }
+                });
                 setData(response.data);
             } catch (e) {
                 console.error("shweta error yaha hai : " + e)
             }
         }
         getAllSeat()
-    }, [])
+    }, [movieId])
 
     const [selectedSeats, setSelectedSeats] = useState([]);
     const allSeatPrice = selectedSeats.reduce((total, seat) => total + seat.price, 0);
     
-    const handleToggleSeat = (id, price) => {
-
+    const handleToggleSeat = (id, price ) => {
+        
         setSelectedSeats((prev) => {
 
             const isAlreadySelected = prev.some((seat) => seat.id === id )
 
-            if (isAlreadySelected) { //remove is selected already 
-                
+            if (isAlreadySelected) { //remove is selected already  
               return prev.filter((seat) => seat.id !== id);
             }
-            if (prev.length >= numberOfSeat ) {
-                
-                return [...prev.slice(1), { id: id, price }];
+            if (prev.length > numberOfSeat-1 ) { 
+                return [...prev.slice(1), { id: id, price : price }];
             }
-
-
 
             if(selectedSeats.length == numberOfSeat-1){
                 setEnablePay(true)
@@ -52,22 +55,17 @@ const DisplaySeats = () => {
             if(selectedSeats.length <  numberOfSeat -1){
                 setEnablePay(false)
             }
-
-           
-
-             return [...prev, { id: id, price }];
+             return [...prev, { id: id , price : price  }];
         }
-        );
- 
+        ); 
     };
 
     const navigateToPayment = () => {
          if (!enablePay) return; 
         navigate('/payment', { 
              state: {
-                selectedSeats: selectedSeats,
-                totalPrice: allSeatPrice
-            }
+                selectedSeats: selectedSeats ,
+             }
         });
     }
 
@@ -89,10 +87,10 @@ const DisplaySeats = () => {
                                 seatType={seat.seatType}
                                 price={seat.price}
                                 seatStatus={seat.seatStatus}
+                                movieId={seat.movieId}
                                 isSelected={selectedSeats.some((s) => s.id === seat.id)} // Derived from parent state
                                 onToggle={handleToggleSeat}
-
-
+ 
                             />
                         ))}
                     </div>
