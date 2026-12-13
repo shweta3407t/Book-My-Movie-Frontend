@@ -7,6 +7,7 @@ import MovieInfo from './Page/MovieInfo'
 import  DisplaySeats from './Page/DisplaySeats'
 import Payment from './Page/Payment'
 import PostMovie from './Page/PostMovie'
+import ManageRating from './Page/ManageRating'
  
 
 const App = () => {
@@ -24,6 +25,7 @@ const App = () => {
           <Route path='/displaySeats' element={<DisplaySeats />}/>
           <Route path='/payment' element={<Payment />}/>
           <Route path='/postMovie' element={<PostMovie />}/>
+          <Route path='/manageRating' element={<ManageRating />}/>
         
          </Routes>
 

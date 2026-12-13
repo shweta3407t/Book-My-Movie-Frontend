@@ -86,8 +86,7 @@ const DisplayMovie = () => {
             language={singleMovie.language}
             id= {singleMovie.id}
             key={singleMovie.id}
-
-            
+ 
           />
         ))}
       </div>

@@ -13,10 +13,7 @@ const PostMovie = () => {
 
     const [ addMovieResponse, setAddMovieResponse] = useState(null);
 
-    console.log("movieName :" + movieName)
-    console.log("language :" +  language)
-    console.log("time :" + time)
-   
+ 
 
     const isFormValid =
         movieName?.trim() !== '' &&

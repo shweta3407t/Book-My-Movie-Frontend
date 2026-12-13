@@ -9,7 +9,7 @@ const DisplaySeats = () => {
     const navigate = useNavigate();
 
     const id= location.state?.id ;  
-    console.log("id in display seat  :" + id );
+
     const numberOfSeat = location.state?.numberOfSeat;
     const [data, setData] = useState([]);
     const [enablePay, setEnablePay] = useState(false);
