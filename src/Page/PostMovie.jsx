@@ -11,9 +11,9 @@ const PostMovie = () => {
     const [time, setTime] = useState('');
     const [selectedFile, setSelectedFile] = useState(null);
 
-    const [ addMovieResponse, setAddMovieResponse] = useState(null);
+    const [addMovieResponse, setAddMovieResponse] = useState(null);
 
- 
+
 
     const isFormValid =
         movieName?.trim() !== '' &&
@@ -27,13 +27,15 @@ const PostMovie = () => {
         }
     }
 
- 
+
+    const [showResponse, setShowResponse] = useState(false)
 
 
     //upload function
     const uploadPosterImage = async (event) => {
         event.preventDefault()
         event.stopPropagation()
+        setShowResponse(false)
 
         if (!selectedFile) {
             alert('Please select a file first!');
@@ -45,21 +47,28 @@ const PostMovie = () => {
         formData.append('language', language);
         formData.append('time', time);
         formData.append('poster', selectedFile)
- 
- 
+
+
         try {
-           
+
             const url = `http://localhost:8080/api/movie/add`;
 
-            const response = await axios.post(url , formData); 
-            setAddMovieResponse(response.data); 
+            const response = await axios.post(url, formData);
+            setAddMovieResponse(response.data);
             console.log(":post movie response :" + addMovieResponse)
+            setShowResponse(true)
         } catch (e) {
             console.error("Error fetching data:", e);
+
+        } finally {
+            // setShowResponse(false)
         }
 
 
+
     };
+
+
 
 
     return (
@@ -133,6 +142,9 @@ const PostMovie = () => {
 
                     </div>
                 </form>
+
+                <div className={`text-3xl rounded-3xl bg-red-700 text-center text-white  
+                    ${showResponse ? '' : 'hidden'} `}>{addMovieResponse}</div>
             </div>
         </div>
     )

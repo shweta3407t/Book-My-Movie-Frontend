@@ -29,15 +29,7 @@ const Nevbar = () => {
                 <div className=' bg-blackS h-11  w-11  text-amber-50 border-radi rounded-full font-semibold '>logo</div>
             </div>
 
-            {/* //post movie
-            <div className='flex items-center  gap-10  '>to add movie page
-                <button className='text-3xl '><i className="ri-arrow-left-long-fill"
-                    onClick={() => {
-                        navigate('/postMovie')
-                    }}></i></button>
-                <div className=' bg-blackS h-11  w-11  text-amber-50 border-radi rounded-full font-semibold '>logo</div>
-            </div> */}
-
+        
 
             <SearchTab />
 
