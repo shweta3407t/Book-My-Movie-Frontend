@@ -24,9 +24,6 @@ const Payment = () => {
                         }
                     });
 
-
-
-
                     console.log("i : " + i + " response : " + response.data)
                     responseArray.push(response.data)
                 }
@@ -42,28 +39,32 @@ const Payment = () => {
     }, [selectedSeats]);
 
 
+    const [paymentResponseData, setPaymentResponseData] = useState([]);
 
-    const paymentController = () => {
+    const paymentController = async () => {
         for (let i = 0; i < selectedSeats.length; i++) {
             const seatId = selectedSeats[i].id;
             const amount = selectedSeats[i].price;
 
-            const url = `http://localhost:8080/api/payment`;
+            const url = `http://localhost:8080/api/payment/create-order`;
             const response = await axios.put(url, null, {
                 params: {
-                    seatId: seatId ,
-                    amount :  amount,
-                    currency : "INR"
+                    seatId: seatId,
+                    amount: amount,
+                    currency: "INR"
                 }
             });
 
+            setPaymentResponseData("payment data" + response.data);
+            console.log(paymentResponseData);
         }
 
         return (
             <div>sssss
-                <button className='h-20 w-20 bg-pink-400 text-white ' type='button' onSubmit={paymentController}>pay </button>
+                <div className='h-20 w-20 bg-pink-400 text-white ' type='button' onCanPlay={paymentController}>pay </div>
             </div>
         )
     }
 
-    export default Payment
+}
+export default Payment

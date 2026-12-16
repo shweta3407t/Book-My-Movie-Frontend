@@ -11,7 +11,7 @@ const GreetingPage = () => {
 //   const formattedRating =  typeof movie?.rating === "number" ? movie.rating.toFixed(2) : "N/A";
 
   return (
-    <section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <section className="mx-auto max-w-xl mt-12 rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
       <p className="text-sm font-medium uppercase tracking-wide text-indigo-600">
         Welcome back
       </p>
