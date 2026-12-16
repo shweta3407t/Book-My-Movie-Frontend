@@ -4,9 +4,9 @@ import { useLocation } from 'react-router-dom';
 
 const Payment = () => {
     const location = useLocation();
-    const selectedSeats = location.state?.selectedSeats ||[]
+    const selectedSeats = location.state?.selectedSeats || []
     const [data, setData] = useState([])
-    
+
 
     useEffect(() => {
         const handlePayment = async () => {
@@ -14,17 +14,21 @@ const Payment = () => {
             try {
                 const responseArray = [];
 
-                for (let i = 0; i < selectedSeats.length; i++) { 
+                for (let i = 0; i < selectedSeats.length; i++) {
                     const setId = selectedSeats[i].id;
 
                     const url = `http://localhost:8080/api/movie/seat/booking`;
-                    const response = await axios.put(url,null,{
+                    const response = await axios.put(url, null, {
                         params: {
                             id: setId
                         }
                     });
+
+
+
+
                     console.log("i : " + i + " response : " + response.data)
-                     responseArray.push(response.data)
+                    responseArray.push(response.data)
                 }
                 setData(responseArray);
 
@@ -37,11 +41,29 @@ const Payment = () => {
         handlePayment();
     }, [selectedSeats]);
 
-    return (
-        <div>sssss
-            
-        </div>
-    )
-}
 
-export default Payment
+
+    const paymentController = () => {
+        for (let i = 0; i < selectedSeats.length; i++) {
+            const seatId = selectedSeats[i].id;
+            const amount = selectedSeats[i].price;
+
+            const url = `http://localhost:8080/api/payment`;
+            const response = await axios.put(url, null, {
+                params: {
+                    seatId: seatId ,
+                    amount :  amount,
+                    currency : "INR"
+                }
+            });
+
+        }
+
+        return (
+            <div>sssss
+                <button className='h-20 w-20 bg-pink-400 text-white ' type='button' onSubmit={paymentController}>pay </button>
+            </div>
+        )
+    }
+
+    export default Payment

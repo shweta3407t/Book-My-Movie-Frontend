@@ -11,6 +11,7 @@ const MovieInfo = () => {
     const movieData = location.state?.movie;
     const thumbnailUrl = movieData.thumbnailUrl;
     const id = movieData.id;
+    const rating = movieData.rating;
 
     const [imageSrc, setImageSrc] = useState(null);
 
@@ -67,6 +68,7 @@ const MovieInfo = () => {
                     {/* rating */}
                     <div className='   h-20 w-120 border-2 border-white flex justify-between rounded-2xl bg-black  p-4'>
                         <i className="ri-star-fill text-red-600 text-4xl" ></i>
+                        <div>{rating}</div>
                         <div className='h-10 w-30 rounded-lg border-2 text-center p-1 border-white bg-gray-700 text-white 
                          text-[20px]' onClick={navigetToManageRating}>rate now</div>
                     </div>

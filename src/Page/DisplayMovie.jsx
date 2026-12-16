@@ -104,7 +104,7 @@ const DisplayMovie = () => {
             thumbnailUrl={singleMovie.posterThumbnailUrl}
             language={singleMovie.language}
                         id= {singleMovie.id}
-
+rating={singleMovie.rating}
             key={singleMovie.id}
 
           />

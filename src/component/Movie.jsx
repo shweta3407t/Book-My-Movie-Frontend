@@ -2,7 +2,7 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 
-const Movie = ({ name, dateTime, thumbnailUrl, language, id }) => {
+const Movie = ({ name, dateTime, thumbnailUrl, language,rating ,  id }) => {
 
   const [imageSrc, setImageSrc] = useState(null);
   const navigate = useNavigate();
@@ -33,7 +33,7 @@ const Movie = ({ name, dateTime, thumbnailUrl, language, id }) => {
 
  
   const navigateToMovieInfoPage = () => {
-    const movieData = { id, name, dateTime,   thumbnailUrl , language };
+    const movieData = { id, name, dateTime,   thumbnailUrl ,  rating , language };
     navigate('/movieInfo', { state: { movie: movieData } })
   }
 

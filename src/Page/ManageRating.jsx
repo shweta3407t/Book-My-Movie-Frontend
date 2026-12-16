@@ -1,23 +1,26 @@
 import axios from 'axios';
-import React, { useState } from 'react'
-import { useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const ManageRating = () => {
 
     const location = useLocation();
     const id = location.state?.id;
+    const navigate = useNavigate();
 
     const [ratingResponse, setRatingResponse] = useState();
 
     const [selectedStar, setSelectedStar] = useState(0);
- 
 
-     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const updateMovieRating = async () => {
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    useEffect = ( () => {
+         const updateMovieRating = async () => {
+        navigate("/greetingPage" )
         try {
 
-  if (!selectedStar || !id || isSubmitting) return;
+            if (!selectedStar || !id || isSubmitting) return;
             setIsSubmitting(true);
             const url = `http://localhost:8080/api/movie/updateRating`;
 
@@ -31,18 +34,20 @@ const ManageRating = () => {
             console.log("rating  response :" + ratingResponse)
         } catch (e) {
             console.error("Error fetching data:", e);
-        }finally{
+        } finally {
             setIsSubmitting(false);
         }
     }
 
+    updateMovieRating();
 
+    }, [selectedStar])
 
 
     const handleToggle = (starNumber) => {
         setSelectedStar(starNumber)
-     }
-    
+    }
+
 
 
     return (
@@ -85,7 +90,7 @@ const ManageRating = () => {
                 }>submit</div> */}
 
 
-                 <button
+                <button
                     type="button"
                     disabled={!selectedStar || isSubmitting}
                     onClick={updateMovieRating}
