@@ -64,6 +64,7 @@ const DisplaySeats = () => {
         navigate('/payment', { 
              state: {
                 selectedSeats: selectedSeats ,
+                allSeatPrice : allSeatPrice
              }
         });
     }

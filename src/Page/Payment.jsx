@@ -5,11 +5,15 @@ import { useLocation } from 'react-router-dom';
 const Payment = () => {
     const location = useLocation();
     const selectedSeats = location.state?.selectedSeats || []
-    const [data, setData] = useState([])
+    const allSeatPrice = location.state?.allSeatPrice;
 
+
+    selectedSeats.for
+
+    const [bookingResponseData, setBookingResponse] = useState([])
 
     useEffect(() => {
-        const handlePayment = async () => {
+        const handleSeatBooking = async () => {
             if (selectedSeats.length === 0) return;
             try {
                 const responseArray = [];
@@ -27,7 +31,7 @@ const Payment = () => {
                     console.log("i : " + i + " response : " + response.data)
                     responseArray.push(response.data)
                 }
-                setData(responseArray);
+                setBookingResponse(responseArray);
 
             } catch (e) {
                 console.error("shweta error yaha hai : " + e)
@@ -35,36 +39,96 @@ const Payment = () => {
         }
 
 
-        handlePayment();
+        handleSeatBooking();
     }, [selectedSeats]);
 
 
-    const [paymentResponseData, setPaymentResponseData] = useState([]);
+ 
+    const [isLoading, setIsLoading] = useState(false);
 
-    const paymentController = async () => {
-        for (let i = 0; i < selectedSeats.length; i++) {
-            const seatId = selectedSeats[i].id;
-            const amount = selectedSeats[i].price;
+    const handlePayment = async () => {
+        setIsLoading(true);
+        try {
+            // 1. Check if Razorpay SDK loaded from index.html
+            if (!window.Razorpay) {
+                alert("Razorpay SDK failed to load. Please refresh the page.");
+                setIsLoading(false);
+                return;
+            }
 
-            const url = `http://localhost:8080/api/payment/create-order`;
-            const response = await axios.put(url, null, {
-                params: {
-                    seatId: seatId,
-                    amount: amount,
-                    currency: "INR"
-                }
+
+            // 2. Create Order on Spring Boot Backend
+            const url = `http://localhost:8080/api/payments/create-order`;//https://api.razorpay.com/v1/orders
+            const { data: orderData } = await axios.put(url, {
+                // receipt: selectedSeats.map((seat) => seat.id), // Optional: pass seat IDs
+                amount: allSeatPrice,
+                currency: "INR"
+            }
+            );
+
+
+            // 3. Configure Razorpay Modal Options
+            const options = {
+                key: orderData.keyId, // rzp_test_... from backend
+                amount: orderData.amountInPaise,
+                currency: orderData.currency,
+                name: "BookMyMovie",
+                description: `Booking for ${selectedSeats.length} seat(s)`,
+                order_id: orderData.orderId,
+
+                // 4. Handler called automatically after user completes payment
+                handler: async function (response) {
+                    try {
+                        const url = "http://localhost:8080/api/payments/verify";
+                        const verifyRes = await axios.post(url,
+                            {
+                                razorpayOrderId: response.razorpay_order_id,
+                                razorpayPaymentId: response.razorpay_payment_id,
+                                razorpaySignature: response.razorpay_signature,
+                            }
+                        );
+
+                        if (verifyRes.data.status === "SUCCESS") {
+                            alert("Payment Successful! Booking Confirmed.");
+                            if (onPaymentSuccess) {
+                                onPaymentSuccess(verifyRes.data);
+                            }
+                        } else {
+                            alert("Payment verification failed.");
+                        }
+                    } catch (err) {
+                        console.error("Verification error:", err);
+                        alert("Error verifying payment on server.");
+                    }
+                },
+                theme: {
+                    color: "#3399cc",
+                },
+            };
+
+            // 5. Open Razorpay Checkout Popup
+            const paymentObject = new window.Razorpay(options);
+            paymentObject.on("payment.failed", function (response) {
+                alert(`Payment failed: ${response.error.description}`);
             });
-
-            setPaymentResponseData("payment data" + response.data);
-            console.log(paymentResponseData);
+            paymentObject.open();
+        } catch (error) {
+            console.error("Order creation error:", error);
+            alert("Could not initiate payment. Please try again.");
+        } finally {
+            setIsLoading(false);
         }
+    };
 
-        return (
-            <div>sssss
-                <div className='h-20 w-20 bg-pink-400 text-white ' type='button' onCanPlay={paymentController}>pay </div>
-            </div>
-        )
-    }
+    return (
+        <button
+            onClick={handlePayment}
+            disabled={isLoading || selectedSeats.length === 0}
+            className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg disabled:bg-gray-400"
+        >
+            {isLoading ? "Processing..." : `Pay ₹ ${allSeatPrice}`}
+        </button>
+    );
+};
 
-}
 export default Payment
