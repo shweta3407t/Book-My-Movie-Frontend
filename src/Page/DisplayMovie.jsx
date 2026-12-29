@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 
 const DisplayMovie = () => {
 
- 
+
   const size = 20;
 
   // 1. Initialize as numbers (0), not arrays ([0])
@@ -59,7 +59,7 @@ const DisplayMovie = () => {
   }
 
   const handlePrevPage = () => {
-    if (currentPage >  0  || hasPrevious) {
+    if (currentPage > 0 || hasPrevious) {
       setCurrentPage((prev) => prev - 1)
     }
   }
@@ -70,7 +70,7 @@ const DisplayMovie = () => {
 
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
 
- 
+
 
   if (isLoading) return <p className='text-blue-700 text-5xl'>Loading. Image ..</p>;
 
@@ -79,39 +79,39 @@ const DisplayMovie = () => {
       {/* movie in row  */}
       <div className=' flex flex-row overflow-y-auto  '>
         {
-        data.map((singleMovie) => (
-          <AdMovie name={singleMovie.name}
-            dateTime={singleMovie.movieDataTime}
-            thumbnailUrl={singleMovie.posterThumbnailUrl}
-            language={singleMovie.language}
-            id= {singleMovie.id}
-            key={singleMovie.id}
- 
-          />
-        ))}
+          data.map((singleMovie) => (
+            <AdMovie name={singleMovie.name}
+              dateTime={singleMovie.movieDataTime}
+              thumbnailUrl={singleMovie.posterThumbnailUrl}
+              language={singleMovie.language}
+              id={singleMovie.id}
+              key={singleMovie.id}
+
+            />
+          ))}
       </div>
 
       {/* movie col */}
       <div className='flex flex-col pl-[30px] pr-[30px] overflow-x-auto  mt-5  align-bottom  '>
 
         <div className='font-extrabold pl-4 text-[30px] '>Recommended Movies</div>
-       <div  className= ' flex justify-center '>
+        <div className=' flex justify-center '>
           <div className=' flex  flex-wrap  w-300' >
-          {
-        data.map((singleMovie) => (
-          < Movie name={singleMovie.name}
-            dateTime={singleMovie.movieDataTime}
-            thumbnailUrl={singleMovie.posterThumbnailUrl}
-            language={singleMovie.language}
-                        id= {singleMovie.id}
-rating={singleMovie.rating}
-            key={singleMovie.id}
+            {
+              data.map((singleMovie) => (
+                < Movie name={singleMovie.name}
+                  dateTime={singleMovie.movieDataTime}
+                  thumbnailUrl={singleMovie.posterThumbnailUrl}
+                  language={singleMovie.language}
+                  id={singleMovie.id}
+                  rating={singleMovie.rating}
+                  key={singleMovie.id}
 
-          />
-        ))}
+                />
+              ))}
 
+          </div>
         </div>
-       </div>
       </div>
 
 

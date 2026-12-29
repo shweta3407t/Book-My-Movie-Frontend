@@ -34,13 +34,10 @@ const AdMovie = ({ name, dateTime, thumbnailUrl, language, id }) => {
   }, [thumbnailUrl]);
 
 
-
-  const navigateToMovieInfoPage = (movie ) => {
+  const navigateToMovieInfoPage = ( ) => {
       const movieData = { id, name, dateTime, thumbnailUrl, language };
     navigate('/movieInfo', { state: { movie : movieData} })
   }
-
-
 
   return (
     <div className='p-4  '>

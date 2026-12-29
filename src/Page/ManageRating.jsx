@@ -6,32 +6,31 @@ const ManageRating = () => {
 
     const location = useLocation();
     const id = location.state?.id;
+    const oldRating= location.state?.rating;
+ 
     const navigate = useNavigate();
-
     const [ratingResponse, setRatingResponse] = useState();
 
     const [selectedStar, setSelectedStar] = useState(0);
-
-
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    useEffect = ( () => {
-         const updateMovieRating = async () => {
-        navigate("/greetingPage" )
+    const updateMovieRating = async () => {
+ 
+        console.log("method call")
         try {
 
-            if (!selectedStar || !id || isSubmitting) return;
+            // if (!selectedStar || !id || isSubmitting) return;
             setIsSubmitting(true);
             const url = `http://localhost:8080/api/movie/updateRating`;
 
-            const response = await axios.put(url, null, {
-                params: {
+            const response = await axios.put(url,null, {
+                params: { 
                     selectedStar: selectedStar,
                     id: id
                 }
             });
             setRatingResponse(response.data);
-            console.log("rating  response :" + ratingResponse)
+                     navigate('/greetingPage')
         } catch (e) {
             console.error("Error fetching data:", e);
         } finally {
@@ -39,15 +38,9 @@ const ManageRating = () => {
         }
     }
 
-    updateMovieRating();
-
-    }, [selectedStar])
-
-
     const handleToggle = (starNumber) => {
         setSelectedStar(starNumber)
     }
-
 
 
     return (
@@ -64,7 +57,7 @@ const ManageRating = () => {
                     <div className=' text-5xl text-gray-500 h-20 text-center pt-4   '>Overall Rating </div>
 
 
-                    <div className='h-30 w-30    ml-40 text-9xl text-center'>{ratingResponse}</div>
+                    <div className='h-30 w-30    ml-40 text-9xl text-center'>{oldRating}</div>
 
                 </div>
 
@@ -85,15 +78,10 @@ const ManageRating = () => {
                     <div className='text-red-600 text-2xl underline text-center' onClick={() => { handleToggle(0) }}>Clear rating</div>
                 </div>
 
-                {/* <div className='h-15 pt-2.5 ml-20 rounded-4xl  w-80 font-medium bg-black text-white text-3xl text-center 
-                ' onClick={() => { updateMovieRating() }
-                }>submit</div> */}
-
-
                 <button
                     type="button"
                     disabled={!selectedStar || isSubmitting}
-                    onClick={updateMovieRating}
+                    onClick={() => { updateMovieRating() }}
                     className="w-full py-3 rounded-full font-medium bg-black text-white text-2xl cursor-pointer disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
                 >
                     {isSubmitting ? "Submitting..." : "Submit"}

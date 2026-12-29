@@ -7,11 +7,11 @@ const MovieInfo = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-
     const movieData = location.state?.movie;
     const thumbnailUrl = movieData.thumbnailUrl;
     const id = movieData.id;
     const rating = movieData.rating;
+
 
     const [imageSrc, setImageSrc] = useState(null);
 
@@ -39,15 +39,27 @@ const MovieInfo = () => {
         };
     }, [thumbnailUrl]);
 
-    const navigateToDisplaySeats = (e) => {
-        e.stopPropagation()
-        const numberOfSeat = prompt("how may seats");
+
+    const navigateToDisplaySeats = () => {
+        console.log("called")
+
+        const numberOfSeat = window.prompt("How many seat?");
+
+
+        // const numberOfSeat = Number(input);
+        // if (!numberOfSeat || numberOfSeat < 1) {
+        //     navigateToDisplaySeats("Please enter valid seat.(At least 1)");
+        //     return;
+        // }
+
         navigate('/displaySeats', { state: { numberOfSeat: numberOfSeat, id: id } })
+
     }
 
 
+
     const navigetToManageRating = () => {
-        navigate('/manageRating', { state: { id: id } })
+        navigate('/manageRating', { state: { id: id, rating: rating } })
     }
 
 
@@ -64,25 +76,25 @@ const MovieInfo = () => {
                 <div className='h-100 w-230  bg-inherit bg-clip-text text-white flex flex-col p-7 text-2xl justify-between'>
                     {/* //name */}
                     <div className='  font-extrabold text-5xl  '>{movieData.name}</div>
-                    
+
                     {/* rating */}
                     <div className='   h-20 w-120 border-2 border-white flex justify-between rounded-2xl bg-black  p-4'>
-                        <i className="ri-star-fill text-red-600 text-4xl" ></i>
-                        <div>{rating}</div>
+                        <div className='flex flex-row gap-5'>
+                            <i className="ri-star-fill text-red-600 text-4xl" ></i>
+                            <div>{rating}</div>
+                        </div>
                         <div className='h-10 w-30 rounded-lg border-2 text-center p-1 border-white bg-gray-700 text-white 
                          text-[20px]' onClick={navigetToManageRating}>rate now</div>
                     </div>
-                    
+
                     {/* date */}
                     <div className='  rounded-[5px] text-whit '> date : {movieData.dateTime}</div>
-                    
+
                     {/* language */}
                     <div className=' leading-relaxed box-decoration-clone  rounded-[5px] min-inline-80 inline-block  bg-white/70
                       '> language : {movieData.language}</div>
                     <div className='bg-red-600 rounded-[11px]   pt-3    h-15 w-60 text-center '>
-                        <button type='button' onClick={(e) => {
-                            navigateToDisplaySeats(e);
-                        }}>Book ticket</button>
+                        <button type='button' onClick={navigateToDisplaySeats}>Book ticket</button>
                     </div>
 
                 </div>

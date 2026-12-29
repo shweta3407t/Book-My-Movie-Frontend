@@ -40,15 +40,18 @@ const Nevbar = () => {
 
 
             {/* profile */}
-            <div className=' bg-black h-11  w-11 text-amber-50 border-radi rounded-full 
-            font-semibold   items-center '
+            <div className="bg-black h-11  w-11 text-amber-50 border-radi rounded-full 
+            font-semibold   items-center "
                 onClick={() => setIsOpen((prev) => !prev)}
+                
             >profile image </div>
 
 
             {/* //profile dropdown */}
             {isOpen && (
-                <div className="absolute right-0 z-10 mt-50 w-44 rounded-md border border-gray-200 bg-white shadow-lg">
+                <div className={`absolute right-0 z-10 mt-50 w-44 rounded-md border border-gray-200 bg-white shadow-lg    ` }
+        
+                >
                     <div
                         onClick={() => handleProfileClick('/postMovie')}
                         className="cursor-pointer px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
@@ -64,7 +67,7 @@ const Nevbar = () => {
                         className="cursor-pointer px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                     >  Update Movie  </div>
                 </div>
-            )}
+            ) }
 
         </div>
 
