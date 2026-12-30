@@ -7,6 +7,7 @@ const Payment = () => {
     const selectedSeats = location.state?.selectedSeats || []
     const allSeatPrice = location.state?.allSeatPrice;
 
+     const [ isPaymentStart, setIsPaymentStart] = useState(false);
 
     selectedSeats.for
 
@@ -14,7 +15,7 @@ const Payment = () => {
 
     useEffect(() => {
         const handleSeatBooking = async () => {
-            if (selectedSeats.length === 0) return;
+            if (selectedSeats.length === 0 || !isPaymentStart) return;
             try {
                 const responseArray = [];
 
@@ -42,17 +43,19 @@ const Payment = () => {
         handleSeatBooking();
     }, [selectedSeats]);
 
-
+console.log("Razor response  :" + bookingResponseData.orderId)
  
-    const [isLoading, setIsLoading] = useState(false);
+    
+    console.log("id: " + selectedSeats[0].id)
+    console.log("id: " + selectedSeats[1].id)
 
     const handlePayment = async () => {
-        setIsLoading(true);
+        setIsPaymentStart(true);
         try {
             // 1. Check if Razorpay SDK loaded from index.html
             if (!window.Razorpay) {
                 alert("Razorpay SDK failed to load. Please refresh the page.");
-                setIsLoading(false);
+                setIsPaymentStart(false);
                 return;
             }
 
@@ -60,7 +63,7 @@ const Payment = () => {
             // 2. Create Order on Spring Boot Backend
             const url = `http://localhost:8080/api/payments/create-order`;//https://api.razorpay.com/v1/orders
             const { data: orderData } = await axios.put(url, {
-                // receipt: selectedSeats.map((seat) => seat.id), // Optional: pass seat IDs
+                receipt: selectedSeats.map((seat) => seat.id), // Optional: pass seat IDs
                 amount: allSeatPrice,
                 currency: "INR"
             }
@@ -116,18 +119,19 @@ const Payment = () => {
             console.error("Order creation error:", error);
             alert("Could not initiate payment. Please try again.");
         } finally {
-            setIsLoading(false);
+            setIsPaymentStart(false);
         }
     };
 
     return (
         <button
             onClick={handlePayment}
-            disabled={isLoading || selectedSeats.length === 0}
+            disabled={isPaymentStart || selectedSeats.length === 0}
             className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg disabled:bg-gray-400"
         >
-            {isLoading ? "Processing..." : `Pay ₹ ${allSeatPrice}`}
+            {isPaymentStart ? "Processing..." : `Pay ₹ ${allSeatPrice}`}
         </button>
+        
     );
 };
 
