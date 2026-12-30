@@ -40,22 +40,21 @@ const MovieInfo = () => {
     }, [thumbnailUrl]);
 
 
-    const navigateToDisplaySeats = () => {
-        console.log("called")
+    let input;
+    const navigateToDisplaySeats = (e) => {
+        e.stopPropagation()
 
-        const numberOfSeat = window.prompt("How many seat?");
+        input = prompt("how may seats");
+        console.log("prompt")
+        if (input === null) return;
+        const numberOfSeat = Number(input);
 
-
-        // const numberOfSeat = Number(input);
-        // if (!numberOfSeat || numberOfSeat < 1) {
-        //     navigateToDisplaySeats("Please enter valid seat.(At least 1)");
-        //     return;
-        // }
-
+        if (!numberOfSeat || numberOfSeat < 1) {
+            navigateToDisplaySeats(e)
+            return;
+        }
         navigate('/displaySeats', { state: { numberOfSeat: numberOfSeat, id: id } })
-
     }
-
 
 
     const navigetToManageRating = () => {
@@ -94,7 +93,8 @@ const MovieInfo = () => {
                     <div className=' leading-relaxed box-decoration-clone  rounded-[5px] min-inline-80 inline-block  bg-white/70
                       '> language : {movieData.language}</div>
                     <div className='bg-red-600 rounded-[11px]   pt-3    h-15 w-60 text-center '>
-                        <button type='button' onClick={navigateToDisplaySeats}>Book ticket</button>
+                        <button type='button' onClick={(e) => navigateToDisplaySeats(e)}
+                        >Book ticket</button>
                     </div>
 
                 </div>
