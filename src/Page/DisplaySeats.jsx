@@ -15,9 +15,14 @@ const DisplaySeats = () => {
     const [data, setData] = useState([]);
     const [enablePay, setEnablePay] = useState(false);
 
+    const [idBooking , setIsBooking] = useState(false);
+
     useEffect(() => {
         const getAllSeat = async () => {
             try {
+
+                setIsBooking(true);
+
                 const url = `http://localhost:8080/api/movie/seat/display`;
                 const response = await axios.get(url, {
                     params: {
@@ -26,6 +31,7 @@ const DisplaySeats = () => {
                 });
                 setData(response.data);
             } catch (e) {
+                setIsBooking(false);
                 console.error("shweta error yaha hai : " + e)
             }
         }
@@ -39,7 +45,9 @@ const DisplaySeats = () => {
 
     const handleToggleSeat = (id, price) => {
 
-        setSelectedSeats((prev) => {
+        try {
+            setIsBooking(true);
+             setSelectedSeats((prev) => {
 
             const isAlreadySelected = prev.some((seat) => seat.id === id)
 
@@ -66,19 +74,20 @@ const DisplaySeats = () => {
             return [...prev, { id: id, price: price }];
         }
         );
+        } catch (error) {
+            setIsBooking(false)
+        }
     };
 
+
+
     const [startPayment, setStartPayment] = useState(false);
-
-    // const navigateToPayment = () => {
-    //     <Payment selectedSeats = {selectedSeats}  allSeatPrice = {allSeatPrice}/>
-    //  }
-
+  
 
     return (
         <div className='flex justify-center items-center border-b-gray-200 border-b-2 mt-10 flex-col  '  >
 
-
+{/* seats */}
             <div className='flex flex-col gap-2  mb-9 overflow-x-auto p-4   w-160 '>
                 {data?.map((seatInArray, rowIndex) => (
                     <div key={rowIndex} className="seat-row   flex flex-row gep-2 "
@@ -100,6 +109,7 @@ const DisplaySeats = () => {
                 ))}
             </div>
 
+{/* screen */}
             <div style={{ margin: '0 auto', maxWidth: '360px' }}>
                 <svg viewBox="0 0 400 40" width="100%" height="40">
                     <path
@@ -120,9 +130,8 @@ const DisplaySeats = () => {
             </div>
 
 
-
+{/* seat type */}
             <div className='border-b-2 border-gray-200   border-t-gray-200  shadow-inner shadow-t-md border-b-2'>
-
 
                 <div className='flex   flex-col justify-center  inline-2xs  place-content-center  fixed  items-baseline-last '>
                     <div className=' flex flex-row text-center pt-3 items-baseline border-mist-400 gap-25 justify-center font-bold'>
@@ -150,6 +159,7 @@ const DisplaySeats = () => {
                     </div>
 
 
+{/*pay button */}
                     <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
               text-center pt-1 font-bold  
               
