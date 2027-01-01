@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
 import Seat from '../component/Seat';
+import Payment from './Payment';
 
 const DisplaySeats = () => {
 
@@ -34,16 +35,16 @@ const DisplaySeats = () => {
     const [selectedSeats, setSelectedSeats] = useState([]);
     const allSeatPrice = selectedSeats.reduce((total, seat) => total + seat.price, 0);
 
-    
+
 
     const handleToggleSeat = (id, price) => {
 
         setSelectedSeats((prev) => {
 
             const isAlreadySelected = prev.some((seat) => seat.id === id)
-              
+
             if (isAlreadySelected) { //remove is selected already  
-                 setEnablePay(false);
+                setEnablePay(false);
                 return prev.filter((seat) => seat.id !== id);
             }
             if (prev.length > numberOfSeat - 1) {
@@ -52,31 +53,26 @@ const DisplaySeats = () => {
                 return [...prev.slice(1), { id: id, price: price }];
             }
 
-            if (selectedSeats.length == numberOfSeat - 1  ) {
+            if (selectedSeats.length == numberOfSeat - 1) {
                 setEnablePay(true)
             }
 
-            if (   selectedSeats.length <  numberOfSeat - 1 ) {
+            if (selectedSeats.length < numberOfSeat - 1) {
                 setEnablePay(false)
 
-                selectedSeats.length  
+                selectedSeats.length
             }
- 
+
             return [...prev, { id: id, price: price }];
         }
         );
     };
 
-    const navigateToPayment = () => {
-        if (!enablePay) return;
-        navigate(  {
-            state: {
-                selectedSeats: selectedSeats,
-                allSeatPrice: allSeatPrice
-            }
-        });
-    }
+    const [startPayment, setStartPayment] = useState(false);
 
+    // const navigateToPayment = () => {
+    //     <Payment selectedSeats = {selectedSeats}  allSeatPrice = {allSeatPrice}/>
+    //  }
 
 
     return (
@@ -154,29 +150,16 @@ const DisplaySeats = () => {
                     </div>
 
 
-
-
-                    {/* <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
+                    <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
               text-center pt-1 font-bold  
               
-              ${enablePay ? '' : 'hidden'}`}
-                        onClick={() => { navigateToPayment() }}
-                    >
-                        <i className="ri-check-fill"></i>
-                        Pay {allSeatPrice}</div> */}
-
-   <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
-              text-center pt-1 font-bold  
-              
-              ${enablePay ? '' : 'hidden'}`}
-                        onClick={() => { navigateToPayment() }}
-                    >
-                        <i className="ri-check-fill"></i>
-                        Pay {allSeatPrice}</div>
-
-
-
+              ${enablePay ? '' : 'hidden'}`}  onClick={() =>  setStartPayment(true)}  >
+                        <i className="ri-check-fill"></i>   Pay {allSeatPrice}</div>
                 </div>
+
+                {startPayment ? 
+                  <Payment selectedSeats = {selectedSeats}  allSeatPrice = {allSeatPrice}/> 
+                   : null}
             </div>
 
 

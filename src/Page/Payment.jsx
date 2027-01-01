@@ -2,10 +2,10 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom';
 
-const Payment = () => {
-    const location = useLocation();
-    const selectedSeats = location.state?.selectedSeats || []
-    const allSeatPrice = location.state?.allSeatPrice;
+const Payment = ({selectedSeats , allSeatPrice}) => {
+    // const location = useLocation();
+    // const selectedSeats = location.state?.selectedSeats || []
+    // const allSeatPrice = location.state?.allSeatPrice;
 
     console.log("All seat price : " + allSeatPrice);
     const [isPaymentStart, setIsPaymentStart] = useState(false);
@@ -47,6 +47,7 @@ const Payment = () => {
     console.log("Razor response  :" + bookingResponseData.orderId)
 
 
+ useEffect(() =>{
 
     const handlePayment = async () => {
         setIsPaymentStart(true);
@@ -126,18 +127,25 @@ const Payment = () => {
         } finally {
             setIsPaymentStart(false);
         }
-    };
+    } 
+    handlePayment() 
+  }, [allSeatPrice]);
 
-    return (
-        <button
-            onClick={handlePayment}
-            disabled={isPaymentStart || selectedSeats.length === 0}
-            className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg disabled:bg-gray-400"
-        >
-            {isPaymentStart ? "Processing..." : `Pay ₹ ${allSeatPrice}`}
-        </button>
+  return ;
 
-    );
+    // return (
+ 
+
+    //     // <button
+    //     //     onClick={handlePayment}
+    //     //     disabled={isPaymentStart || selectedSeats.length === 0}
+    //     //     className="h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
+    //     //       text-center pt-1 font-bold  "
+    //     // >
+    //     //     {isPaymentStart ? "Processing..." : `Pay ₹ ${allSeatPrice}`}
+    //     // </button>
+
+    // )
 };
 
 export default Payment

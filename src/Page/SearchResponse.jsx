@@ -41,7 +41,7 @@ const SearchResponse = () => {
       try {
 
         setIsLoading(true)
-        const url = `/api/movie/search/keyword`;
+        const url = `http://localhost:8080/api/movie/search/keyword`;
 
         const response = await axios.get(url, {
           params: {
