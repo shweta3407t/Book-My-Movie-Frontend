@@ -8,7 +8,7 @@ const DisplaySeats = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-    const id= location.state?.id ;  
+    const id = location.state?.id;
 
     const numberOfSeat = location.state?.numberOfSeat;
     const [data, setData] = useState([]);
@@ -18,9 +18,9 @@ const DisplaySeats = () => {
         const getAllSeat = async () => {
             try {
                 const url = `http://localhost:8080/api/movie/seat/display`;
-                const response = await axios.get(url , {
-                    params :{
-                        movieId : id
+                const response = await axios.get(url, {
+                    params: {
+                        movieId: id
                     }
                 });
                 setData(response.data);
@@ -33,39 +33,50 @@ const DisplaySeats = () => {
 
     const [selectedSeats, setSelectedSeats] = useState([]);
     const allSeatPrice = selectedSeats.reduce((total, seat) => total + seat.price, 0);
+
     
-    const handleToggleSeat = (id, price ) => {
-        
+
+    const handleToggleSeat = (id, price) => {
+
         setSelectedSeats((prev) => {
 
-            const isAlreadySelected = prev.some((seat) => seat.id === id )
-
+            const isAlreadySelected = prev.some((seat) => seat.id === id)
+              
             if (isAlreadySelected) { //remove is selected already  
-              return prev.filter((seat) => seat.id !== id);
+                 setEnablePay(false);
+                return prev.filter((seat) => seat.id !== id);
             }
-            if (prev.length > numberOfSeat-1 ) { 
-                return [...prev.slice(1), { id: id, price : price }];
+            if (prev.length > numberOfSeat - 1) {
+                setEnablePay(false);
+                return [...prev.slice(1), { id: id, price: price }];
             }
 
-            if(selectedSeats.length == numberOfSeat-1){
+            if (selectedSeats.length == numberOfSeat - 1  ) {
                 setEnablePay(true)
             }
 
-            if(selectedSeats.length <  numberOfSeat -1){
+            if (   selectedSeats.length <  numberOfSeat - 1 ) {
                 setEnablePay(false)
+
+                selectedSeats.length  
             }
-             return [...prev, { id: id , price : price  }];
+
+             console.log("number of seat :  " + numberOfSeat)
+    console.log("lenght : " + selectedSeats.length)
+
+  
+            return [...prev, { id: id, price: price }];
         }
-        ); 
+        );
     };
 
     const navigateToPayment = () => {
-         if (!enablePay) return; 
-        navigate('/payment', { 
-             state: {
-                selectedSeats: selectedSeats ,
-                allSeatPrice : allSeatPrice
-             }
+        if (!enablePay) return;
+        navigate('/payment', {
+            state: {
+                selectedSeats: selectedSeats,
+                allSeatPrice: allSeatPrice
+            }
         });
     }
 
@@ -86,10 +97,10 @@ const DisplaySeats = () => {
                                 seatNumber={seat.seatNumber}
                                 seatType={seat.seatType}
                                 price={seat.price}
-                                seatStatus={seat.seatStatus} 
+                                seatStatus={seat.seatStatus}
                                 isSelected={selectedSeats.some((s) => s.id === seat.id)} // Derived from parent state
                                 onToggle={handleToggleSeat}
- 
+
                             />
                         ))}
                     </div>
@@ -149,7 +160,6 @@ const DisplaySeats = () => {
               text-center pt-1 font-bold  
               
               ${enablePay ? '' : 'hidden'}`}
-
                         onClick={() => { navigateToPayment() }}
                     >
                         <i className="ri-check-fill"></i>

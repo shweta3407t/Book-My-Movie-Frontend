@@ -46,9 +46,7 @@ const Payment = () => {
 console.log("Razor response  :" + bookingResponseData.orderId)
  
     
-    console.log("id: " + selectedSeats[0].id)
-    console.log("id: " + selectedSeats[1].id)
-
+    
     const handlePayment = async () => {
         setIsPaymentStart(true);
         try {
@@ -69,6 +67,9 @@ console.log("Razor response  :" + bookingResponseData.orderId)
             }
             );
 
+            console.log("payment ===== response  :" + bookingResponseData.orderId)
+
+            
 
             // 3. Configure Razorpay Modal Options
             const options = {

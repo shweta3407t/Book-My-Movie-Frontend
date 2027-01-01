@@ -80,7 +80,7 @@ const MovieInfo = () => {
                     <div className='   h-20 w-120 border-2 border-white flex justify-between rounded-2xl bg-black  p-4'>
                         <div className='flex flex-row gap-5'>
                             <i className="ri-star-fill text-red-600 text-4xl" ></i>
-                            <div>{rating}</div>
+                            <div className='pt-1'>{rating}</div>
                         </div>
                         <div className='h-10 w-30 rounded-lg border-2 text-center p-1 border-white bg-gray-700 text-white 
                          text-[20px]' onClick={navigetToManageRating}>rate now</div>
