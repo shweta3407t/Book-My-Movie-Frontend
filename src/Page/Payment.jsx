@@ -7,7 +7,8 @@ const Payment = () => {
     const selectedSeats = location.state?.selectedSeats || []
     const allSeatPrice = location.state?.allSeatPrice;
 
-     const [ isPaymentStart, setIsPaymentStart] = useState(false);
+    console.log("All seat price : " + allSeatPrice);
+    const [isPaymentStart, setIsPaymentStart] = useState(false);
 
     selectedSeats.for
 
@@ -43,12 +44,13 @@ const Payment = () => {
         handleSeatBooking();
     }, [selectedSeats]);
 
-console.log("Razor response  :" + bookingResponseData.orderId)
- 
-    
-    
+    console.log("Razor response  :" + bookingResponseData.orderId)
+
+
+
     const handlePayment = async () => {
         setIsPaymentStart(true);
+
         try {
             // 1. Check if Razorpay SDK loaded from index.html
             if (!window.Razorpay) {
@@ -60,16 +62,18 @@ console.log("Razor response  :" + bookingResponseData.orderId)
 
             // 2. Create Order on Spring Boot Backend
             const url = `http://localhost:8080/api/payments/create-order`;//https://api.razorpay.com/v1/orders
-            const { data: orderData } = await axios.put(url, {
-                receipt: selectedSeats.map((seat) => seat.id), // Optional: pass seat IDs
-                amount: allSeatPrice,
-                currency: "INR"
+            const { data: orderData } = await axios.post(url, null, {
+                params: {
+                    amount: allSeatPrice,
+                    currency: "INR"
+                }
+
             }
             );
 
             console.log("payment ===== response  :" + bookingResponseData.orderId)
 
-            
+
 
             // 3. Configure Razorpay Modal Options
             const options = {
@@ -132,7 +136,7 @@ console.log("Razor response  :" + bookingResponseData.orderId)
         >
             {isPaymentStart ? "Processing..." : `Pay ₹ ${allSeatPrice}`}
         </button>
-        
+
     );
 };
 

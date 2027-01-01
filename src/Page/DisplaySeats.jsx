@@ -48,6 +48,7 @@ const DisplaySeats = () => {
             }
             if (prev.length > numberOfSeat - 1) {
                 setEnablePay(false);
+                setEnablePay(true);
                 return [...prev.slice(1), { id: id, price: price }];
             }
 
@@ -60,11 +61,7 @@ const DisplaySeats = () => {
 
                 selectedSeats.length  
             }
-
-             console.log("number of seat :  " + numberOfSeat)
-    console.log("lenght : " + selectedSeats.length)
-
-  
+ 
             return [...prev, { id: id, price: price }];
         }
         );
@@ -72,7 +69,7 @@ const DisplaySeats = () => {
 
     const navigateToPayment = () => {
         if (!enablePay) return;
-        navigate('/payment', {
+        navigate(  {
             state: {
                 selectedSeats: selectedSeats,
                 allSeatPrice: allSeatPrice
@@ -156,7 +153,19 @@ const DisplaySeats = () => {
                         </div>
                     </div>
 
-                    <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
+
+
+
+                    {/* <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
+              text-center pt-1 font-bold  
+              
+              ${enablePay ? '' : 'hidden'}`}
+                        onClick={() => { navigateToPayment() }}
+                    >
+                        <i className="ri-check-fill"></i>
+                        Pay {allSeatPrice}</div> */}
+
+   <div className={`h-10  w-130 bg-fuchsia-800 transition-all text-2xl rounded-4xl mt-3 text-white items-center 
               text-center pt-1 font-bold  
               
               ${enablePay ? '' : 'hidden'}`}
@@ -164,6 +173,9 @@ const DisplaySeats = () => {
                     >
                         <i className="ri-check-fill"></i>
                         Pay {allSeatPrice}</div>
+
+
+
                 </div>
             </div>
 
